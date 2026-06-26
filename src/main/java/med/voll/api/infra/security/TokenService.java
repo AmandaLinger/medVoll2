@@ -21,7 +21,7 @@ public class TokenService {
         System.out.println(secret);
         try {
             var algoritmo = Algorithm.HMAC256(secret);
-            return JWT.create()
+            return JWT.create() //criando token JWT
                     .withIssuer("API Voll.med")
                     .withSubject(usuario.getLogin())
                     .withExpiresAt(dataExpiracao())
