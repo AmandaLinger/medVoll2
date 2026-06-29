@@ -26,7 +26,8 @@ public class SecurityConfigurations {
         return http.csrf().disable().
                 sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 .and().authorizeRequests()
-                .antMatchers(HttpMethod.POST,"/login").permitAll() //não verificando token apenas na url de login
+                .requestMatchers(HttpMethod.POST,"/login").permitAll() //não verificando token apenas na url de login
+                .requestMatchers("/v3/api-docs/**", "/swagger-ui.html", "/swagger-ui/**").permitAll()
                 .anyRequest().authenticated() //qualquer outra deve requerir autenticação
                 .and().addFilterBefore(securityFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();
