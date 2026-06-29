@@ -1,6 +1,8 @@
 package med.voll.api.domain.consulta;
 
+import jakarta.validation.Valid;
 import med.voll.api.domain.ValidacaoException;
+import med.voll.api.domain.medico.DadosCancelamentoConsulta;
 import med.voll.api.domain.medico.Medico;
 import med.voll.api.domain.medico.MedicoRepository;
 import med.voll.api.domain.paciente.PacienteRepository;
@@ -29,11 +31,11 @@ public class AgendaDeConsultas {
 
         var paciente = pacienteRepository.getReferenceById(dados.idPaciente());
         var medico = escolherMedico(dados);
-        var consulta = new Consulta(null,medico,paciente,dados.data());
+        var consulta = new Consulta(null,medico,paciente,dados.data(),null);
         consultaRepository.save(consulta);
     }
 
-    private Medico escolherMedico(DadosCadastroConsulta dados) {
+    public Medico escolherMedico(DadosCadastroConsulta dados) {
         if(dados.idMedico() != null){
             return medicoRepository.getReferenceById(dados.idMedico());
         }
@@ -44,5 +46,12 @@ public class AgendaDeConsultas {
         return medicoRepository.escolherMedicoAleatorioLivreNaData(dados.especialidade(), dados.data());
     }
 
-    ;
+    public void  deletar(DadosCancelamentoConsulta dados){
+        if(!consultaRepository.existsById(dados.idConsulta())){
+            throw new ValidacaoException("Id da consulta informado não existe!");
+        }
+        var consulta = consultaRepository.getReferenceById(dados.idConsulta());
+        consulta.deletar(dados.motivo());
+    }
+
 }
