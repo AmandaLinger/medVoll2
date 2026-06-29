@@ -1,4 +1,4 @@
-package med.voll.api.domain.consulta.validacoes;
+package med.voll.api.domain.consulta.validacoes.agendamento;
 
 import med.voll.api.domain.ValidacaoException;
 import med.voll.api.domain.consulta.DadosCadastroConsulta;
@@ -14,7 +14,7 @@ public class ValidadorPacienteAtivo implements ValidadorAgendamentoDeConsultas {
 
     public void validar(DadosCadastroConsulta dados){
         var pacienteEstaAtivo = repository.findAtivoById(dados.idPaciente());
-        if(pacienteEstaAtivo == null){
+        if(pacienteEstaAtivo == false){
             throw new ValidacaoException("Consulta não pode ser agendada com paciente excluído");
         }
     }

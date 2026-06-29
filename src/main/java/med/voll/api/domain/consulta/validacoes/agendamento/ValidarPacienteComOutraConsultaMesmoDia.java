@@ -1,4 +1,4 @@
-package med.voll.api.domain.consulta.validacoes;
+package med.voll.api.domain.consulta.validacoes.agendamento;
 
 import med.voll.api.domain.ValidacaoException;
 import med.voll.api.domain.consulta.ConsultaRepository;
@@ -15,7 +15,7 @@ public class ValidarPacienteComOutraConsultaMesmoDia implements ValidadorAgendam
     public void validar(DadosCadastroConsulta dados){
         var primeiroHorario = dados.data().withHour(7);
         var ultimoHorario = dados.data().withHour(18);
-        var pacientePosuiOutraConsultaNoMesmoDia = repository.existsPacienteIdAndDataBetween(dados.idPaciente(), primeiroHorario, ultimoHorario);
+        var pacientePosuiOutraConsultaNoMesmoDia = repository.existsByPacienteIdAndDataBetween(dados.idPaciente(), primeiroHorario, ultimoHorario);
         if(pacientePosuiOutraConsultaNoMesmoDia){
             throw new ValidacaoException("Paciente já possui outra consulta agendada no mesmo dia");
         }

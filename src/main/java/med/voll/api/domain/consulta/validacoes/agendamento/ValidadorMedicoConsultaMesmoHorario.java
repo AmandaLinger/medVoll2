@@ -1,4 +1,4 @@
-package med.voll.api.domain.consulta.validacoes;
+package med.voll.api.domain.consulta.validacoes.agendamento;
 
 import med.voll.api.domain.ValidacaoException;
 import med.voll.api.domain.consulta.ConsultaRepository;
@@ -13,7 +13,7 @@ public class ValidadorMedicoConsultaMesmoHorario implements ValidadorAgendamento
     private ConsultaRepository repository;
 
     public void validar(DadosCadastroConsulta dados){
-        var medicoPossuiOutraConsultaMesmoHorario = repository.existsByMedicoIdAndData(dados.idMedico(),dados.data());
+        var medicoPossuiOutraConsultaMesmoHorario = repository.existsByMedicoIdAndDataAndMotivoCancelamentoIsNull(dados.idMedico(),dados.data());
 
         if(medicoPossuiOutraConsultaMesmoHorario){
             throw new ValidacaoException("médico já possui outra consulta no mesmo horario");

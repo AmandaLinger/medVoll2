@@ -21,14 +21,14 @@ public class ConsultaController {
     @PostMapping
     @Transactional
     public ResponseEntity agendar(@RequestBody @Valid DadosCadastroConsulta dados){
-        agenda.agendar(dados);
-        return ResponseEntity.ok(new DadosDetalhamentoConsulta(null,null,null,null));
+        var dto = agenda.agendar(dados);
+        return ResponseEntity.ok(dto);
     }
 
     @DeleteMapping
     @Transactional
     public ResponseEntity cancelarConsulta(@RequestBody @Valid DadosCancelamentoConsulta dados){
-        agenda.deletar(dados);
+         agenda.deletar(dados);
         return ResponseEntity.noContent().build();
     }
 }
