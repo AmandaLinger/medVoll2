@@ -34,17 +34,17 @@ class MedicoRepositoryTest {
     @Test
     @DisplayName("Deveria devolver null quando o unico medico cadastrado nao esta disponivel na data")
     void escolherMedicoAleatorioLivreNaDataCenario1() {
-
+        //given ou arrange
         var proximaSegundaAsDez = LocalDate.now().with(TemporalAdjusters.next(DayOfWeek.MONDAY))
                 .atTime(10,0);
-
         var medico = cadastrarMedico("medico", "medico@voll.med","123456", Especialidade.CARDIOLOGIA);
-
         var paciente = cadastroPaciente("paciente","paciente@med.voll","12345678945");
-
         cadastrarConsulta(medico,paciente, proximaSegundaAsDez);
 
+        //when ou act
         var medicoLivre = medicoRepository.escolherMedicoAleatorioLivreNaData(Especialidade.CARDIOLOGIA, proximaSegundaAsDez);
+
+        //then ou assert
         assertThat(medicoLivre).isNull();
     }
 
@@ -57,12 +57,8 @@ class MedicoRepositoryTest {
 
         var medico = cadastrarMedico("medico", "medico@voll.med","123456", Especialidade.CARDIOLOGIA);
 
-        var paciente = cadastroPaciente("paciente","paciente@med.voll","12345678945");
-
-        cadastrarConsulta(medico,paciente, proximaSegundaAsDez);
-
         var medicoLivre = medicoRepository.escolherMedicoAleatorioLivreNaData(Especialidade.CARDIOLOGIA, proximaSegundaAsDez);
-        assertThat(medicoLivre).isNull();
+        assertThat(medicoLivre).isEqualTo(medico);
     }
 
     private void cadastrarConsulta(Medico medico, Paciente paciente, LocalDateTime data) {
